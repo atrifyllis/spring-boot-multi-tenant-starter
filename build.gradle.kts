@@ -88,7 +88,21 @@ tasks.withType<Test> { useJUnitPlatform() }
 //ktfmt { kotlinLangStyle() }
 
 // Minimal configuration for JitPack
-publishing { publications { create<MavenPublication>("maven") { from(components["java"]) } } }
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+            pom {
+                licenses {
+                    license {
+                        name.set("Apache-2.0")
+                        url.set("https://www.apache.org/licenses/LICENSE-2.0")
+                    }
+                }
+            }
+        }
+    }
+}
 
 // for jitpack
 java {
